@@ -6,25 +6,76 @@
 <title>Spotify para YouTube</title>
 <style>
   body { font-family: system-ui, "Segoe UI", sans-serif; background: #0e0e11; color: #f2f2f5;
-         max-width: 720px; margin: 0 auto; padding: 48px 24px; line-height: 1.6; }
-  h1 { font-size: 2.2rem; margin-bottom: 4px; }
+         max-width: 760px; margin: 0 auto; padding: 48px 24px; line-height: 1.6; }
+  h1 { font-size: 2.4rem; margin: 0 0 4px; }
+  h2 { margin-top: 0; }
   .v { color: #1DB954; } .r { color: #FF0033; }
   p, li { color: #c9c9d1; }
   a { color: #7aa7ff; }
-  .card { background: #17171c; border: 1px solid #2a2a33; border-radius: 14px; padding: 20px 24px; margin: 24px 0; }
+  .card { background: #17171c; border: 1px solid #2a2a33; border-radius: 14px; padding: 22px 26px; margin: 22px 0; }
+  .baixar { display: inline-block; background: #FF0033; color: #fff; text-decoration: none; font-weight: 700;
+            font-size: 1.15rem; padding: 14px 28px; border-radius: 12px; margin: 18px 0 6px; }
+  .baixar:hover { background: #d9002b; }
+  .pequeno { font-size: .9rem; color: #8b8b98; }
+  ol.passos { padding-left: 0; list-style: none; counter-reset: p; }
+  ol.passos li { counter-increment: p; position: relative; padding-left: 44px; margin: 14px 0; }
+  ol.passos li::before { content: counter(p); position: absolute; left: 0; top: 0; width: 28px; height: 28px;
+            border-radius: 50%; background: #2a2a33; color: #f2f2f5; font-weight: 700;
+            display: flex; align-items: center; justify-content: center; font-size: .9rem; }
+  b { color: #f2f2f5; }
+  .aviso { background: #2a2410; border-color: #4a3f14; }
+  .aviso p { color: #f5c542; margin: 0; }
+  dt { font-weight: 700; color: #f2f2f5; margin-top: 14px; }
+  dd { margin: 2px 0 0; color: #c9c9d1; }
 </style>
 </head>
 <body>
   <h1><span class="v">Spotify</span> → <span class="r">YouTube</span></h1>
-  <p>Um app pessoal e gratuito para Windows que copia playlists do Spotify para uma playlist nova no YouTube.</p>
+  <p>Copie suas playlists do Spotify para o YouTube em poucos cliques. Só entra na playlist a versão
+     <b>exatamente igual</b> à do Spotify: nada de ao vivo, remix ou cover no lugar da original.</p>
+
+  <a class="baixar" href="https://github.com/tdsXavier/spotify-para-youtube/releases/latest/download/Spotify.para.YouTube.exe">⬇ Baixar o app para Windows</a>
+  <p class="pequeno">Grátis · Windows 10 ou 11 · Não precisa instalar nada.
+     Se o botão não funcionar, <a href="https://github.com/tdsXavier/spotify-para-youtube/releases/latest">baixe por aqui</a>.</p>
+
+  <div class="card aviso">
+    <p>⚠ Antes de usar, peça para quem te passou este site liberar o <b>e-mail da sua conta do Spotify</b>.
+       O Spotify só deixa até 5 pessoas usarem cada app.</p>
+  </div>
 
   <div class="card">
-    <h2>Como funciona</h2>
-    <ol>
-      <li>Você conecta sua conta do Spotify para o app ler a playlist escolhida.</li>
-      <li>Você conecta sua conta do Google para o app criar a playlist no seu YouTube.</li>
-      <li>O app procura cada música no YouTube e só adiciona a versão exatamente igual à do Spotify.</li>
+    <h2>Como usar</h2>
+    <ol class="passos">
+      <li>Abra o arquivo <b>Spotify para YouTube.exe</b> que você baixou.<br>
+          Se o Windows mostrar "O Windows protegeu o computador", clique em <b>Mais informações</b> e depois em
+          <b>Executar assim mesmo</b>.</li>
+      <li>Clique em <b>Conectar com Spotify</b>. O navegador abre: clique em <b>Concordar</b>.</li>
+      <li>Clique em <b>Conectar com Google</b>. Escolha a conta do seu YouTube e clique em <b>Permitir</b>.<br>
+          Se aparecer "O Google não verificou este app", clique em <b>Continuar</b>.</li>
+      <li>No Spotify, abra a playlist e vá em <b>⋯ → Compartilhar → Copiar link da playlist</b>.</li>
+      <li>No app, clique em <b>Colar</b> e depois em <b>Converter playlist</b>. No final, ele pergunta se você
+          quer abrir a playlist no YouTube.</li>
     </ol>
+    <p class="pequeno">Os passos 2 e 3 só precisam ser feitos uma vez. O app guarda os logins no seu computador.</p>
+  </div>
+
+  <div class="card">
+    <h2>Dúvidas comuns</h2>
+    <dl>
+      <dt>"O Spotify não liberou essa playlist"</dt>
+      <dd>O Spotify só libera playlists criadas por você. Crie uma playlist sua, selecione as músicas da outra
+          (Ctrl+A), arraste para a sua e use o link da nova.</dd>
+      <dt>"Sua conta do Spotify ainda não foi liberada"</dt>
+      <dd>Peça para quem te passou o app adicionar o e-mail da sua conta do Spotify.</dd>
+      <dt>Algumas músicas ficaram de fora</dt>
+      <dd>Quando o YouTube só tem uma versão diferente (ao vivo, remix, com outra duração…), a música fica de fora
+          e aparece na lista com o motivo. O relatório (.csv ao lado do app) tem o link da versão mais parecida.</dd>
+      <dt>Faltaram músicas por causa do limite diário</dt>
+      <dd>O YouTube deixa o app adicionar umas 190 músicas por dia. No dia seguinte, clique em Converter que o
+          app continua de onde parou.</dd>
+      <dt>Onde fica a playlist criada?</dt>
+      <dd>No YouTube: menu → Você → Playlists. Ela também aparece no YouTube Music.</dd>
+    </dl>
   </div>
 
   <div class="card">
@@ -33,6 +84,6 @@
        Spotify e do próprio Google/YouTube. Leia a <a href="privacidade.html">Política de Privacidade</a>.</p>
   </div>
 
-  <p>Contato: <a href="mailto:tdsxavier13@gmail.com">tdsxavier13@gmail.com</a></p>
+  <p class="pequeno">Contato: <a href="mailto:tdsxavier13@gmail.com">tdsxavier13@gmail.com</a></p>
 </body>
 </html>
